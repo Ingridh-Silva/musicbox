@@ -35,6 +35,30 @@ def cadastrar_faixa():
 
     return estrutura_biblioteca
 
+def tela_inicial():
+
+    with open("biblioteca.csv","r",encoding="utf-8") as arquivo:
+        ler = csv.DictReader(arquivo)
+        biblioteca = list(ler)
+        quant_musica = len(biblioteca)
+        soma = 0
+        for notas in biblioteca:
+            soma += int(notas['nota'])
+        
+        media = soma/quant_musica
+
+        
+
+        print("------ TELA INICIAL -----\n\n")
+        print(f"{quant_musica} musicas cadastradas")
+        print(f"Média das notas: {media:.2f}")
+
+        print("\n----- Musicas cadastradas -----\n")
+        for faixas in biblioteca:
+            print(f"Nome: {faixas['nome_faixa']}\nArtista: {faixas['artista']}\nAlbum: {faixas['album']}\nNota: {faixas['nota']}\n")
+
+
+
 limpar()  
 
 
@@ -49,6 +73,6 @@ match acao:
     case 1:
         cadastrar_faixa()
     case 2:
-        pass
+        tela_inicial()
     case _:
         print("Opção inválida!")
